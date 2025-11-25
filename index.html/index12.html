@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ocean Fitness | Gym & Coaching</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ocean Fitness – a modern gym with strength training, cardio, classes and personal coaching in a clean, neon-lit environment.">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #020710;
+      --bg-section: #050d1a;
+      --bg-card: #071223;
+      --accent: #00bdf2;
+      --accent-soft: rgba(0, 189, 242, 0.18);
+      --accent-alt: #2de3c2;
+      --text-main: #f5fbff;
+      --text-muted: #93a8c4;
+      --border-soft: #15253c;
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background:
+        radial-gradient(circle at top left, #0c2748 0, transparent 45%),
+        radial-gradient(circle at bottom right, #02101f 0, #020710 60%);
+      color: var(--text-main);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Layout */
+
+    .container {
+      width: 92%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(20px);
+      background: linear-gradient(to bottom, rgba(2, 7, 16, 0.96), rgba(2, 7, 16, 0.8));
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: radial-gradient(circle at 30% 20%, #00bdf2, #051020);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-alt));
+      border-radius: 999px;
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out,
+        background 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+      color: #020710;
+      box-shadow: 0 12px 30px rgba(0, 189, 242, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 40px rgba(0, 189, 242, 0.7);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border-soft);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Mobile nav */
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      gap: 0.9rem;
+      padding: 0.8rem 0 1rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .nav-mobile.show {
+      display: flex;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 3.6rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(4, 16, 33, 0.9);
+      border: 1px solid var(--border-soft);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero-kicker span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-alt);
+      box-shadow: 0 0 12px rgba(45, 227, 194, 0.8);
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 0.8rem;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 480px;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-note strong {
+      color: #ffffff;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3rem;
+      margin-top: 1.6rem;
+    }
+
+    .stat {
+      min-width: 110px;
+    }
+
+    .stat-number {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background: #020811;
+      isolation: isolate;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.05);
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(2, 7, 16, 0.8),
+        rgba(2, 7, 16, 0.1) 40%,
+        rgba(0, 189, 242, 0.1)
+      );
+      mix-blend-mode: soft-light;
+    }
+
+    .hero-badge {
+      position: absolute;
+      left: 1.1rem;
+      bottom: 1.1rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(3, 11, 26, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(0, 189, 242, 0.8);
+    }
+
+    /* Generic sections */
+
+    section {
+      padding: 2.5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+    }
+
+    .section-description {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 520px;
+    }
+
+    /* About */
+
+    .about-grid {
+      background: var(--bg-section);
+      border-radius: var(--radius-lg);
+      padding: 1.9rem;
+      border: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 2rem;
+    }
+
+    .about-text p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .about-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .about-pill {
+      font-size: 0.76rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 189, 242, 0.5);
+      background: var(--accent-soft);
+      color: #cbf5ff;
+    }
+
+    .about-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .about-photo {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: #020811;
+    }
+
+    .about-photo img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    /* Classes */
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .class-level {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .class-name {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .class-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .class-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    /* Pricing */
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 1.1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .price-card.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 14px 36px rgba(0, 189, 242, 0.55);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.9rem;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #020710;
+      font-weight: 600;
+    }
+
+    .price-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .price-name {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .price-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .price-value span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 0.15rem;
+    }
+
+    .price-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .price-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.9rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .price-features li::before {
+      content: "• ";
+      color: var(--accent-alt);
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 1.8rem;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 1.4rem 1.3rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+    }
+
+    .form-group label {
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: #020811;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 0.55rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out;
+    }
+
+    .form-group textarea {
+      border-radius: 14px;
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(0, 189, 242, 0.45);
+    }
+
+    .contact-side {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .contact-highlight {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-lg);
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 189, 242, 0.6);
+      color: #d2f6ff;
+      font-size: 0.8rem;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      color: var(--text-main);
+      margin-bottom: 0.15rem;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 1.3rem 0 1.6rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .cards-3,
+      .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cards-3,
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .about-grid {
+        padding: 1.4rem;
+      }
+
+      .hero-cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-left">
+          <img src="ocean-logo.png" alt="Ocean Fitness logo" class="logo-img" />
+          <div>
+            <div class="logo-text-main">OCEAN FITNESS</div>
+            <div class="logo-text-sub">GYM • COACHING</div>
+          </div>
+        </div>
+
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#classes">Classes</a>
+          <a href="#membership">Membership</a>
+          <a href="#contact">Contact</a>
+          <a href="#contact" class="btn btn-primary">Book Free Session</a>
+        </div>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          ☰
+        </button>
+      </nav>
+
+      <div class="nav-mobile" id="navMobile">
+        <a href="#about">About</a>
+        <a href="#classes">Classes</a>
+        <a href="#membership">Membership</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-primary" style="width: fit-content;">Book Free Session</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="dot"></span>
+              <span>Ocean Fitness · Open 7 days</span>
+            </div>
+
+            <h1 class="hero-title">
+              Train in a <span>clean, neon</span> gym built for real progress.
+            </h1>
+
+            <p class="hero-subtitle">
+              Ocean Fitness combines modern equipment, structured programs and real coaching
+              so you stop guessing in the gym and start seeing results.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#contact" class="btn btn-primary">Start Free Trial</a>
+              <a href="#membership" class="btn btn-outline">View Memberships</a>
+            </div>
+
+            <p class="hero-note">
+              <strong>Limited spots per hour.</strong> We cap the floor so it never feels overcrowded.
+            </p>
+
+            <div class="hero-stats">
+              <div class="stat">
+                <div class="stat-number">+40</div>
+                <div class="stat-label">Machines & stations</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">06:00 – 23:00</div>
+                <div class="stat-label">Opening hours</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Certified coaches</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img src="gym-1.jpg" alt="Ocean Fitness gym interior" />
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              Strength · Cardio · Classes
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">About Ocean Fitness</div>
+          <h2 class="section-title">A focused space with everything you actually need.</h2>
+          <p class="section-description">
+            No chaos, no random machines thrown together. Just a clean layout,
+            clear programs, and a team that actually pays attention to how you train.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              At <strong>Ocean Fitness</strong> we keep things simple: a strength zone,
+              a dedicated machines area, cardio, and a stretch corner. The lighting,
+              mirrors and layout are all designed to make training comfortable and sharp,
+              not overwhelming.
+            </p>
+            <p>
+              Whether it’s your first time in a gym or you already lift, our coaches help
+              you build a routine that fits your level and schedule — without overcomplicating it.
+            </p>
+
+            <div class="about-label">From your first visit you get:</div>
+            <div class="about-pills">
+              <span class="about-pill">Intro session with a coach</span>
+              <span class="about-pill">Basic technique check</span>
+              <span class="about-pill">Simple training plan</span>
+              <span class="about-pill">Advice on recovery & sleep</span>
+            </div>
+          </div>
+
+          <div class="about-gallery">
+            <div class="about-photo">
+              <img src="gym-1.jpg" alt="Weight area at Ocean Fitness" />
+            </div>
+            <div class="about-photo">
+              <img src="gym-2.jpg" alt="Machines and neon lighting at Ocean Fitness" />
+            </div>
+            <div class="about-photo">
+              <img src="ocean-logo.png" alt="Ocean Fitness logo graphic" />
+            </div>
+            <div class="about-photo">
+              <img src="gym-2.jpg" alt="Ocean Fitness interior" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASSES -->
+    <section id="classes">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Training Options</div>
+          <h2 class="section-title">Choose how you like to train.</h2>
+          <p class="section-description">
+            You can train solo with a plan, join small classes, or go fully 1-to-1.
+            All plans can be adapted around injuries or mobility limits.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <div class="card">
+            <div>
+              <div class="class-level">Strength</div>
+              <div class="class-name">Barbell Basics</div>
+              <p class="class-desc">
+                Learn safe technique for squats, presses and pulls with close coaching,
+                slow progressions and controlled volume.
+              </p>
+            </div>
+            <div class="class-meta">
+              <span>Mon · Wed · Fri</span>
+              <span>60 min</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="class-level">Conditioning</div>
+              <div class="class-name">Engine & Burn</div>
+              <p class="class-desc">
+                Interval-based cardio + machines + light weights to improve endurance,
+                burn calories and keep sessions fun.
+              </p>
+            </div>
+            <div class="class-meta">
+              <span>Daily</span>
+              <span>45 min</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="class-level">1-on-1</div>
+              <div class="class-name">Personal Coaching</div>
+              <p class="class-desc">
+                Fully tailored sessions focused on your goals: fat loss, strength,
+                muscle or coming back after a break.
+              </p>
+            </div>
+            <div class="class-meta">
+              <span>By appointment</span>
+              <span>60 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERSHIP / PRICING -->
+    <section id="membership">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Memberships</div>
+          <h2 class="section-title">Simple prices, no weird contracts.</h2>
+          <p class="section-description">
+            Every membership starts with a free intro session so we can see where you are
+            now and what kind of training makes sense.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <div class="price-label">Starter</div>
+              <div class="price-name">Off-Peak Access</div>
+              <div class="price-value">$29 <span>/ month</span></div>
+              <div class="price-note">
+                For people who train in the late morning or early afternoon.
+              </div>
+              <ul class="price-features">
+                <li>Gym floor access 10:00 – 17:00</li>
+                <li>Locker rooms & showers</li>
+                <li>Monthly coach check-in</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline">Choose Starter</button>
+          </div>
+
+          <div class="price-card highlight">
+            <div class="price-badge">Most Popular</div>
+            <div>
+              <div class="price-label">Unlimited</div>
+              <div class="price-name">Full Access</div>
+              <div class="price-value">$49 <span>/ month</span></div>
+              <div class="price-note">
+                Best if you want maximum flexibility, classes and coaching support.
+              </div>
+              <ul class="price-features">
+                <li>Full gym access all day</li>
+                <li>Unlimited group classes</li>
+                <li>Body scan every 6 weeks</li>
+                <li>Priority at peak times</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary">Start Free Trial</button>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <div class="price-label">Coaching</div>
+              <div class="price-name">PT Pack</div>
+              <div class="price-value">$199 <span>/ 8 sessions</span></div>
+              <div class="price-note">
+                For specific goals or if you want someone with you on every set.
+              </div>
+              <ul class="price-features">
+                <li>8 x 1-on-1 sessions</li>
+                <li>Custom plan & tracking</li>
+                <li>Coach support between sessions</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline">Talk to a Coach</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Visit & Contact</div>
+          <h2 class="section-title">Book a free intro or ask us anything.</h2>
+          <p class="section-description">
+            Send us a quick message with your goal and preferred time. We’ll reply with
+            available slots and the best membership for you.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <form onsubmit="event.preventDefault(); alert('This is a static demo form. Connect it to a backend or email service to receive messages.');">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="name">Name</label>
+                  <input id="name" type="text" placeholder="Your full name" required />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone</label>
+                  <input id="phone" type="tel" placeholder="+961 ..." required />
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input id="email" type="email" placeholder="you@example.com" />
+                </div>
+                <div class="form-group">
+                  <label for="goal">Main goal</label>
+                  <select id="goal">
+                    <option value="">Select</option>
+                    <option>Lose weight</option>
+                    <option>Build muscle</option>
+                    <option>Get stronger</option>
+                    <option>General fitness</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 0.7rem;">
+                <label for="message">Where are you starting from?</label>
+                <textarea id="message" placeholder="Example: I haven’t trained in a while, desk job, want to lose 8–10 kg..."></textarea>
+              </div>
+
+              <div style="margin-top: 0.9rem;">
+                <button type="submit" class="btn btn-primary">Request Free Intro</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="contact-side">
+            <div class="contact-highlight">
+              First visit? Come 10 minutes early so we can show you the gym, talk through your
+              goals and explain how memberships work.
+            </div>
+
+            <div>
+              <div class="contact-label">Location</div>
+              <div>Ocean Fitness</div>
+              <div>Street name, Area, City, Lebanon</div>
+            </div>
+
+            <div>
+              <div class="contact-label">Contact</div>
+              <div>Phone: +961 00 000 000</div>
+              <div>Email: oceanfitness@example.com</div>
+              <div>Instagram: @oceanfitness.lb</div>
+            </div>
+
+            <div>
+              <div class="contact-label">Opening hours</div>
+              <div>Monday – Friday: 06:00 – 23:00</div>
+              <div>Saturday – Sunday: 08:00 – 21:00</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div>© <span id="year"></span> Ocean Fitness. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="#top">Back to top</a>
+          <a href="#membership">Memberships</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav
+    const navToggle = document.getElementById("navToggle");
+    const navMobile = document.getElementById("navMobile");
+
+    navToggle.addEventListener("click", () => {
+      navMobile.classList.toggle("show");
+    });
+
+    navMobile.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => navMobile.classList.remove("show"));
+    });
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
